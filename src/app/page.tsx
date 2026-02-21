@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -109,8 +109,21 @@ const certifications = [
   },
 ];
 
+const TYPING_TEXT = "Hi, Phil here.";
+const TYPING_DELAY_MS = 80;
+
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [typedText, setTypedText] = useState("");
+
+  useEffect(() => {
+    if (typedText.length < TYPING_TEXT.length) {
+      const t = setTimeout(() => {
+        setTypedText(TYPING_TEXT.slice(0, typedText.length + 1));
+      }, TYPING_DELAY_MS);
+      return () => clearTimeout(t);
+    }
+  }, [typedText]);
 
   return (
     <div className="min-h-screen bg-[#0d1117] text-zinc-100">
@@ -229,7 +242,13 @@ export default function Home() {
           </div>
           <div className="min-w-0 flex-1">
             <h1 className="font-mono text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              <span className="text-cyan-400/80">&gt;</span> Hi, Phil here.
+              <span className="text-cyan-400/80">&gt;</span>{" "}
+              {typedText}
+              <span
+                className="inline-block h-[0.9em] w-0.5 shrink-0 bg-cyan-400 align-middle"
+                style={{ animation: "cursor-blink 1s step-end infinite" }}
+                aria-hidden
+              />
             </h1>
           <p className="mt-6 text-lg leading-relaxed text-zinc-400 sm:text-xl">
             I&apos;m a software engineer based in Midland, Texas. I build scalable systems and in-house software that drives real impact—from an ERP that&apos;s processed over $100M to field programs used by 10+ companies nationally.
