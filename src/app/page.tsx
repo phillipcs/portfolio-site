@@ -423,12 +423,6 @@ export default function Home() {
               pgibsoncs@gmail.com
             </a>
             <a
-              href="tel:+14322128238"
-              className="text-sm text-zinc-500 transition-colors hover:text-cyan-400"
-            >
-              432-212-8238
-            </a>
-            <a
               href="https://www.linkedin.com/in/phillip-gibson-100688116/"
               target="_blank"
               rel="noopener noreferrer"
