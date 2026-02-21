@@ -2,6 +2,21 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import {
+  DiJava,
+  DiPython,
+  DiMysql,
+  DiJavascript,
+  DiHtml5,
+  DiCss3,
+  DiPhp,
+  DiDotnet,
+  DiPostgresql,
+  DiAws,
+} from "react-icons/di";
+import { SiCplusplus, SiR, SiSharp, SiTensorflow, SiPytorch, SiReact, SiNextdotjs } from "react-icons/si";
+import { FaCloud } from "react-icons/fa";
+import type { IconType } from "react-icons";
 
 const navLinks = [
   { href: "#about", label: "About" },
@@ -10,18 +25,24 @@ const navLinks = [
   { href: "#certifications", label: "Certifications" },
 ];
 
-const technologies = [
-  "Java",
-  "Python",
-  "C/C++",
-  "SQL",
-  "MySQL",
-  "JavaScript",
-  "HTML/CSS",
-  "R",
-  "C#",
-  "PHP",
-  "VB.NET",
+const technologies: { name: string; Icon?: IconType; Icons?: IconType[] }[] = [
+  { name: "Java", Icon: DiJava },
+  { name: "Python", Icon: DiPython },
+  { name: "C/C++", Icon: SiCplusplus },
+  { name: "SQL", Icon: DiPostgresql },
+  { name: "MySQL", Icon: DiMysql },
+  { name: "JavaScript", Icon: DiJavascript },
+  { name: "HTML/CSS", Icons: [DiHtml5, DiCss3] },
+  { name: "R", Icon: SiR },
+  { name: "C#", Icon: SiSharp },
+  { name: "PHP", Icon: DiPhp },
+  { name: "VB.NET", Icon: DiDotnet },
+  { name: "AWS", Icon: DiAws },
+  { name: "Azure", Icon: FaCloud },
+  { name: "TensorFlow", Icon: SiTensorflow },
+  { name: "PyTorch", Icon: SiPytorch },
+  { name: "React", Icon: SiReact },
+  { name: "Next.js", Icon: SiNextdotjs },
 ];
 
 const experience = [
@@ -305,10 +326,19 @@ export default function Home() {
             <ul className="flex flex-wrap gap-2">
               {technologies.map((tech) => (
                 <li
-                  key={tech}
-                  className="rounded border border-zinc-700/60 bg-zinc-900/50 px-3 py-1.5 font-mono text-sm text-zinc-300"
+                  key={tech.name}
+                  className="flex items-center gap-2 rounded border border-zinc-700/60 bg-zinc-900/50 px-3 py-1.5 font-mono text-sm text-zinc-300"
                 >
-                  {tech}
+                  {tech.Icons ? (
+                    <span className="flex shrink-0 gap-0.5">
+                      {tech.Icons.map((Icon, i) => (
+                        <Icon key={i} className="size-4" aria-hidden />
+                      ))}
+                    </span>
+                  ) : tech.Icon ? (
+                    <tech.Icon className="size-4 shrink-0" aria-hidden />
+                  ) : null}
+                  <span>{tech.name}</span>
                 </li>
               ))}
             </ul>
