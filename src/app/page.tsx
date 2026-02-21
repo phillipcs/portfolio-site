@@ -28,7 +28,7 @@ const experience = [
   {
     company: "Morrow Energy",
     location: "Midland, TX",
-    role: "Application Developer",
+    role: "Software Engineer",
     period: "Feb 2017 – Present",
     bullets: [
       "Develop and maintain scalable, dynamic code for use by all aspects of company",
@@ -273,7 +273,7 @@ export default function Home() {
           </h2>
           <div className="mt-6 space-y-6 text-zinc-300">
             <p className="leading-relaxed">
-              I&apos;m currently an Application Developer at{" "}
+              I&apos;m currently a Software Engineer at{" "}
               <a href="https://www.morrowenergy.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300">Morrow Energy</a>
               , where I develop and maintain scalable software across the company. Previously, I was a Software Engineer at{" "}
               <a href="https://www.caci.com" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300">CACI</a>
